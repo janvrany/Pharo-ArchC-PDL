@@ -146,4 +146,23 @@ AC_ISA(riscv){
 
   _ac_riscv_opcodes("riscv-opcodes/opcodes-rv32a");
   _ac_riscv_opcodes("riscv-opcodes/opcodes-rv64a");
+
+  /*
+   * (Some) Pseudo-instructions [1]
+   *
+   * [1]: https://github.com/riscv-non-isa/riscv-asm-manual/blob/main/src/asm-manual.adoc#pseudoinstructions
+   */
+
+  ISA_CTOR(riscv64) {
+    addi.set_asm("nop", rd=0, rs1=0, imm=0);
+    addi.set_asm("mv %gpr, %gpr", rd, rs1, imm=0);
+
+    jal.set_asm("j %exp(bimm16)", rd=0, imm1+imm2+imm3+imm4);
+    jal.set_asm("jal %exp(bimm16)", rd=1, imm1+imm2+imm3+imm4);
+
+    jalr.set_asm("jr %gpr", rd=0, rs1=1, imm=0);
+    jalr.set_asm("ret",     rd=0, rs1=1, imm=0);
+
+  };
+
 };
